@@ -29,14 +29,10 @@
   ];
 
   # =========================================================
-  # Claude Code (installed via npm on activation)
+  # Claude Code
   # =========================================================
-  home.activation.installClaudeCode = lib.hm.dag.entryAfter ["writeBoundary"] ''
-    export PATH="${pkgs.nodejs_22}/bin:$PATH"
-    if ! command -v claude &>/dev/null; then
-      $DRY_RUN_CMD npm install -g @anthropic-ai/claude-code
-    fi
-  '';
+  # Use: npx @anthropic-ai/claude-code
+  # Or create an alias in shell.nix: claude = "npx @anthropic-ai/claude-code"
 
   # =========================================================
   # Environment variables

@@ -6,18 +6,17 @@
   # =========================================================
   programs.zsh = {
     enable = true;
+    enableCompletion = false;  # We handle this ourselves to avoid insecure dir warnings
     
     initExtra = ''
-      # Auto-attach to tmux
-      if [[ -z "$TMUX" ]]; then
-        tmux attach -t work 2>/dev/null || tmux new-session -s work
-      fi
-      
-      # Default to shared code directory
-      cd /Users/Shared/code 2>/dev/null || true
+      # Initialize completions with -u to ignore insecure Nix directories
+      autoload -Uz compinit && compinit -u
     '';
     
     shellAliases = {
+      # Claude Code
+      claude = "npx @anthropic-ai/claude-code";
+      
       # File listing
       ll = "eza -la";
       l = "eza -l";

@@ -5,8 +5,8 @@
     enable = true;
     
     # Generic sandbox identity
-    userName = "Sandbox User";
-    userEmail = "sandbox@localhost";
+    userName = "AIBox User";
+    userEmail = "aibox@localhost";
     
     extraConfig = {
       init.defaultBranch = "main";
